@@ -149,7 +149,12 @@
         "TENANT_LOGIN_SUBTITLE": "Introduce tu contraseña para continuar como {{email}}",
         "THIS_ORG": "esta organización",
         "SSO_FAILED": "El inicio de sesión social no está disponible ahora. Inicia sesión con tu correo electrónico.",
-        "SSO_STATE_MISMATCH": "No se pudo verificar el inicio de sesión. Inténtalo de nuevo."
+        "SSO_STATE_MISMATCH": "No se pudo verificar el inicio de sesión. Inténtalo de nuevo.",
+        "CONTINUE_WITH_FLEET_ID": "Continuar con Fleet ID",
+        "FLEET_ID_ONLY": "En esta organización se inicia sesión con la cuenta de Fleet ID.",
+        "FLEET_ID_UNAVAILABLE": "El inicio de sesión con Fleet ID no está disponible en este momento. Inténtalo de nuevo más tarde.",
+        "FLEET_ID_NOT_MEMBER": "Tu cuenta de Fleet ID no es miembro de esta organización. Pide una invitación a un administrador.",
+        "FLEET_ID_DENIED": "Se rechazó el inicio de sesión con Fleet ID."
     },
     "SECURITY": {
         "TITLE": "Seguridad",

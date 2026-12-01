@@ -8,14 +8,16 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import { AuthFooterLink } from '@/components/auth/AuthFooterLink';
 import { AuthShell } from '@/components/auth/AuthShell';
+import { FleetIdButton } from '@/components/auth/FleetIdButton';
 import { SSOButtons } from '@/components/auth/SSOButtons';
-import { Button, Checkbox, Input, Text } from '@/components/ui';
+import { AlertBanner, Button, Checkbox, Input, Text } from '@/components/ui';
 import { LoginRequestSchema } from '@/modules/auth/auth.dto';
 import { getDeviceInfo } from '@/libs/deviceInfo';
 import { normalizeApiError } from '@/libs/apiError';
 import { handleApiError } from '@/libs/errorUtils';
 import { startDeviceSession } from '@/libs/session';
 import { useThemeTokens } from '@/libs/theme/ThemeContext';
+import { useFleetIdStatus } from '@/libs/useFleetIdStatus';
 import { AuthClientService } from '@/modules/auth/auth.service.client';
 
 type FieldErrors = { email?: string; password?: string };
@@ -28,6 +30,9 @@ export default function LoginScreen() {
   const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  // Optional Fleet ID sign-in: null unless this build turned it on and the server answered (see libs/fleetIdConfig).
+  const fleetId = useFleetIdStatus();
+  const showFleetId = fleetId?.deviceSignIn === true;
 
   async function handleLogin() {
     const result = LoginRequestSchema.safeParse({ email: email.trim(), password });
@@ -73,6 +78,16 @@ export default function LoginScreen() {
     }
   }
 
+  // The server refuses local sign-in here: no password form, registration or reset - only Fleet ID, and why.
+  if (showFleetId && !fleetId.localSignIn) {
+    return (
+      <AuthShell title={t('AUTH_UI.LOGIN_TITLE')} subtitle={t('AUTH_UI.LOGIN_SUBTITLE')}>
+        <AlertBanner variant="info" message={t('AUTH_UI.FLEET_ID_ONLY')} />
+        <FleetIdButton />
+      </AuthShell>
+    );
+  }
+
   return (
     <AuthShell
       title={t('AUTH_UI.LOGIN_TITLE')}
@@ -81,6 +96,7 @@ export default function LoginScreen() {
     >
       <SSOButtons
         dividerLabel={t('AUTH_UI.OR_CONTINUE_EMAIL')}
+        leading={showFleetId ? <FleetIdButton /> : undefined}
       />
 
       <View className="gap-3">

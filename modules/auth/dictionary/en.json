@@ -149,7 +149,12 @@
         "TENANT_LOGIN_SUBTITLE": "Enter your password to continue as {{email}}",
         "THIS_ORG": "this organization",
         "SSO_FAILED": "Social sign-in is not available right now. Please sign in with your email.",
-        "SSO_STATE_MISMATCH": "The sign-in could not be verified. Please try again."
+        "SSO_STATE_MISMATCH": "The sign-in could not be verified. Please try again.",
+        "CONTINUE_WITH_FLEET_ID": "Continue with Fleet ID",
+        "FLEET_ID_ONLY": "People sign in to this organization with their Fleet ID account.",
+        "FLEET_ID_UNAVAILABLE": "Fleet ID sign-in is not available right now. Please try again later.",
+        "FLEET_ID_NOT_MEMBER": "Your Fleet ID account is not a member of this organization. Ask an administrator for an invitation.",
+        "FLEET_ID_DENIED": "The Fleet ID sign-in was declined."
     },
     "SECURITY": {
         "TITLE": "Security",

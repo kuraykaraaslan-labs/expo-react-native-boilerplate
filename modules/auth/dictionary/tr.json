@@ -149,7 +149,12 @@
         "TENANT_LOGIN_SUBTITLE": "{{email}} olarak devam etmek için şifrenizi girin",
         "THIS_ORG": "bu organizasyon",
         "SSO_FAILED": "Sosyal giriş şu an kullanılamıyor. Lütfen e-posta ile giriş yapın.",
-        "SSO_STATE_MISMATCH": "Giriş doğrulanamadı. Lütfen tekrar deneyin."
+        "SSO_STATE_MISMATCH": "Giriş doğrulanamadı. Lütfen tekrar deneyin.",
+        "CONTINUE_WITH_FLEET_ID": "Fleet ID ile devam et",
+        "FLEET_ID_ONLY": "Bu kuruluşa Fleet ID hesabınızla giriş yapılır.",
+        "FLEET_ID_UNAVAILABLE": "Fleet ID ile giriş şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+        "FLEET_ID_NOT_MEMBER": "Fleet ID hesabınız bu kuruluşun üyesi değil. Bir yöneticiden davet isteyin.",
+        "FLEET_ID_DENIED": "Fleet ID ile giriş reddedildi."
     },
     "SECURITY": {
         "TITLE": "Güvenlik",

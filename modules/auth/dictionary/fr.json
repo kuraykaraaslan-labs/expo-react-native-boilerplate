@@ -149,7 +149,12 @@
         "TENANT_LOGIN_SUBTITLE": "Saisissez votre mot de passe pour continuer en tant que {{email}}",
         "THIS_ORG": "cette organisation",
         "SSO_FAILED": "La connexion sociale est indisponible pour le moment. Connectez-vous avec votre e-mail.",
-        "SSO_STATE_MISMATCH": "La connexion n’a pas pu être vérifiée. Veuillez réessayer."
+        "SSO_STATE_MISMATCH": "La connexion n’a pas pu être vérifiée. Veuillez réessayer.",
+        "CONTINUE_WITH_FLEET_ID": "Continuer avec Fleet ID",
+        "FLEET_ID_ONLY": "Dans cette organisation, la connexion se fait avec votre compte Fleet ID.",
+        "FLEET_ID_UNAVAILABLE": "La connexion avec Fleet ID n’est pas disponible pour le moment. Veuillez réessayer plus tard.",
+        "FLEET_ID_NOT_MEMBER": "Votre compte Fleet ID n’est pas membre de cette organisation. Demandez une invitation à un administrateur.",
+        "FLEET_ID_DENIED": "La connexion avec Fleet ID a été refusée."
     },
     "SECURITY": {
         "TITLE": "Sécurité",

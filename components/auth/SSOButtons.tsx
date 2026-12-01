@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
@@ -16,6 +16,8 @@ import { SSO_PROVIDER_META } from './ssoProviders';
 type SSOButtonsProps = {
   /** Divider text under the buttons, e.g. "or continue with email". */
   dividerLabel: string;
+  /** Rendered above the provider buttons, e.g. the optional Fleet ID button; keeps the block (and divider) even with no providers. */
+  leading?: ReactNode;
 };
 
 /**
@@ -23,7 +25,7 @@ type SSOButtonsProps = {
  * divider. The providers come from the server (what this tenant allows); with
  * none, or while loading or offline, nothing renders - not even the divider.
  */
-export function SSOButtons({ dividerLabel }: Readonly<SSOButtonsProps>) {
+export function SSOButtons({ dividerLabel, leading }: Readonly<SSOButtonsProps>) {
   const { t } = useTranslation();
   const tokens = useThemeTokens();
   const [providers, setProviders] = useState<SSOProvider[]>([]);
@@ -58,10 +60,11 @@ export function SSOButtons({ dividerLabel }: Readonly<SSOButtonsProps>) {
     }
   }
 
-  if (providers.length === 0) return null;
+  if (providers.length === 0 && !leading) return null;
 
   return (
     <View className="gap-3">
+      {leading}
       {providers.map((provider) => {
         const meta = SSO_PROVIDER_META[provider];
         return (

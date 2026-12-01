@@ -149,7 +149,12 @@
         "TENANT_LOGIN_SUBTITLE": "Geben Sie Ihr Passwort ein, um als {{email}} fortzufahren",
         "THIS_ORG": "diese Organisation",
         "SSO_FAILED": "Die Anmeldung über soziale Konten ist derzeit nicht verfügbar. Bitte melden Sie sich mit Ihrer E-Mail an.",
-        "SSO_STATE_MISMATCH": "Die Anmeldung konnte nicht überprüft werden. Bitte versuchen Sie es erneut."
+        "SSO_STATE_MISMATCH": "Die Anmeldung konnte nicht überprüft werden. Bitte versuchen Sie es erneut.",
+        "CONTINUE_WITH_FLEET_ID": "Weiter mit Fleet ID",
+        "FLEET_ID_ONLY": "In dieser Organisation melden Sie sich mit Ihrem Fleet-ID-Konto an.",
+        "FLEET_ID_UNAVAILABLE": "Die Anmeldung mit Fleet ID ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+        "FLEET_ID_NOT_MEMBER": "Ihr Fleet-ID-Konto ist kein Mitglied dieser Organisation. Bitten Sie einen Administrator um eine Einladung.",
+        "FLEET_ID_DENIED": "Die Anmeldung mit Fleet ID wurde abgelehnt."
     },
     "SECURITY": {
         "TITLE": "Sicherheit",
