@@ -1,7 +1,7 @@
 {
   "name": "client",
   "registryVersion": "1.0",
-  "generatedAt": "2026-10-15T10:30:00.295Z",
+  "generatedAt": "2026-12-01T17:40:23.221Z",
   "dtos": [
     {
       "filePath": "modules/auth/auth.dto.ts",
@@ -136,6 +136,23 @@
       ],
       "types": [
         "FlagMap"
+      ]
+    },
+    {
+      "filePath": "modules/auth/fleetId.dto.ts",
+      "module": "auth",
+      "name": "fleetId.dto",
+      "schemas": [
+        "FleetIdStatusSchema",
+        "FleetIdStartResponseSchema",
+        "FleetIdDeviceTokenResponseSchema",
+        "FleetIdCallbackErrorEnum"
+      ],
+      "types": [
+        "FleetIdStatus",
+        "FleetIdStartResponse",
+        "FleetIdDeviceTokenResponse",
+        "FleetIdCallbackError"
       ]
     },
     {

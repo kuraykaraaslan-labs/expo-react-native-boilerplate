@@ -29,6 +29,11 @@
     "category": "auth",
     "file": "auth-AuthShell.md"
   },
+  "auth/FleetIdButton": {
+    "name": "FleetIdButton",
+    "category": "auth",
+    "file": "auth-FleetIdButton.md"
+  },
   "auth/SSOButtons": {
     "name": "SSOButtons",
     "category": "auth",

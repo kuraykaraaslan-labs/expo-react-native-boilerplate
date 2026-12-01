@@ -1,7 +1,7 @@
 {
   "name": "client",
   "registryVersion": "1.0",
-  "generatedAt": "2026-10-15T10:30:00.295Z",
+  "generatedAt": "2026-12-01T17:40:23.221Z",
   "services": [
     {
       "filePath": "modules/auth/auth.service.client.ts",
@@ -69,6 +69,24 @@
       ],
       "endpoints": [
         "/feature-flags/evaluate"
+      ]
+    },
+    {
+      "filePath": "modules/auth/fleetId.service.client.ts",
+      "module": "auth",
+      "name": "fleetId.service.client",
+      "className": "FleetIdClientService",
+      "methods": [
+        "getStatus",
+        "start",
+        "exchangeCode",
+        "verifySession"
+      ],
+      "endpoints": [
+        "/auth/fleet-id/status",
+        "/auth/fleet-id/start",
+        "/auth/fleet-id/device/token",
+        "/auth/session"
       ]
     },
     {

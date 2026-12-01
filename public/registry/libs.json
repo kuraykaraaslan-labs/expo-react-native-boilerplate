@@ -1,7 +1,7 @@
 {
   "name": "client",
   "registryVersion": "1.0",
-  "generatedAt": "2026-10-15T10:30:00.295Z",
+  "generatedAt": "2026-12-01T17:40:23.221Z",
   "libs": [
     {
       "filePath": "libs/apiError.ts",
@@ -86,6 +86,24 @@
       ]
     },
     {
+      "filePath": "libs/fleetIdConfig.ts",
+      "name": "fleetIdConfig",
+      "exports": [
+        "isFleetIdEnabled"
+      ]
+    },
+    {
+      "filePath": "libs/fleetIdSession.ts",
+      "name": "fleetIdSession",
+      "exports": [
+        "FleetIdOutcome",
+        "FLEET_ID_CALLBACK_PATH",
+        "FleetIdCallback",
+        "parseFleetIdCallback",
+        "signInWithFleetId"
+      ]
+    },
+    {
       "filePath": "libs/i18n.ts",
       "name": "i18n",
       "exports": [
@@ -131,6 +149,18 @@
       ]
     },
     {
+      "filePath": "libs/pkce.ts",
+      "name": "pkce",
+      "exports": [
+        "PKCE_VERIFIER_BYTES",
+        "base64UrlEncode",
+        "createCodeVerifier",
+        "codeChallengeS256",
+        "PkcePair",
+        "createPkcePair"
+      ]
+    },
+    {
       "filePath": "libs/preferences.ts",
       "name": "preferences",
       "exports": [
@@ -166,6 +196,7 @@
         "SSOOutcome",
         "SSO_REDIRECT_TIMEOUT_MS",
         "tenantFromState",
+        "openAuthBrowser",
         "signInWithProvider"
       ]
     },
@@ -220,6 +251,13 @@
       "name": "useCountdown",
       "exports": [
         "useCountdown"
+      ]
+    },
+    {
+      "filePath": "libs/useFleetIdStatus.ts",
+      "name": "useFleetIdStatus",
+      "exports": [
+        "useFleetIdStatus"
       ]
     },
     {

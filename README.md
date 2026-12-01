@@ -113,8 +113,37 @@ All variables are validated with Zod in [libs/env.ts](libs/env.ts); the app fail
 | `EXPO_PUBLIC_APP_VERSION` | no | Sent with the device info on sign-in and used by `app.config.ts`. |
 | `EXPO_PUBLIC_FRONTEND_URL` | no | Web frontend URL, used to resolve notification links that point at the website. |
 | `EAS_PROJECT_ID` | no | Only for EAS builds. |
+| `AUTH_FLEET_ID_ENABLED` | no | `true` turns on the optional Fleet ID sign-in (below). Read by `app.config.ts` at build time, not by the app. |
 
 Every request goes to `<API_URL>/api/tenant/<activeTenantId>/<path>`; the interceptor adds the tenant prefix and the bearer token.
+
+### Fleet ID sign-in (optional)
+
+A "Continue with Fleet ID" button for servers that run next-boilerplate's Fleet ID device sign-in. It is **off by default**; a product that
+does not use Fleet ID leaves it off and the login screen stays as it is.
+
+- **Switch.** `app.config.ts` sets `extra.auth.fleetId.enabled` from `AUTH_FLEET_ID_ENABLED=true` at build time;
+  [libs/fleetIdConfig.ts](libs/fleetIdConfig.ts) reads it through `expo-constants`. Anything other than `true` is off, and then the app
+  makes no Fleet ID request at all.
+- **When it is on**, the login screen asks the server first. The button shows only when the status says `deviceSignIn: true`. When it
+  also says `localSignIn: false`, the e-mail and password form, registration and "forgot password" are hidden and one line says that
+  this organization signs in with Fleet ID. If the status call fails, the screen stays as it is without Fleet ID.
+- **Deep link to allowlist on the server.** The browser returns to `<scheme>://auth/fleet-id/callback` (`expoboilerplate://…` with the
+  default scheme; `Linking.createURL('/auth/fleet-id/callback')`, so `exp://…/--/auth/fleet-id/callback` in Expo Go). Add that exact value
+  to the server's `SSO_DEVICE_REDIRECT_URIS`, or the start call is refused. It is not the social sign-in path (`/auth/callback`).
+- **Contract** (tenant routes, all without a bearer; every call is in
+  [modules/auth/fleetId.service.client.ts](modules/auth/fleetId.service.client.ts)):
+
+  | Step | Call | Answer |
+  |---|---|---|
+  | status | `GET /auth/fleet-id/status` | `{ deviceSignIn, localSignIn, … }` |
+  | start | `GET /auth/fleet-id/start?device_redirect=<deep link>&code_challenge=<S256>&code_challenge_method=S256` | `{ url, state }` |
+  | return | browser → `<deep link>?state&code`, or `?state&error=access_denied\|not_member\|server_error` | |
+  | token | `POST /auth/fleet-id/device/token` `{ code, code_verifier }` | `{ rawAccessToken, rawRefreshToken }` (device audience); 400 `{ error: 'invalid_grant' }` |
+
+  The PKCE verifier (32 random bytes, base64url) stays in memory on the device and is sent only with the code. The `state` must match
+  the one the start returned and is used once. The new bearer is checked against `/auth/session` before the pair is stored, exactly as
+  the social sign-in does. The flow is [libs/fleetIdSession.ts](libs/fleetIdSession.ts).
 
 ## Scripts
 

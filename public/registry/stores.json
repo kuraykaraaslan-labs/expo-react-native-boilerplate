@@ -1,7 +1,7 @@
 {
   "name": "client",
   "registryVersion": "1.0",
-  "generatedAt": "2026-10-15T10:30:00.295Z",
+  "generatedAt": "2026-12-01T17:40:23.221Z",
   "stores": [
     {
       "filePath": "stores/appStore.ts",
@@ -55,6 +55,16 @@
         "byTenant",
         "setFlags",
         "clear"
+      ],
+      "persisted": true
+    },
+    {
+      "filePath": "stores/fleetIdStore.ts",
+      "name": "fleetIdStore",
+      "hook": "useFleetIdStore",
+      "stateKeys": [
+        "pending",
+        "setPending"
       ],
       "persisted": true
     },
