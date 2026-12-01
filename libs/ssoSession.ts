@@ -54,7 +54,8 @@ async function verifyBearer(tenantId: string, accessToken: string) {
   return SessionResponseSchema.parse(res.data);
 }
 
-async function openBrowser(url: string, redirectUrl: string): Promise<WebBrowser.WebBrowserAuthSessionResult | "timeout"> {
+/** Opens the auth session and gives up after SSO_REDIRECT_TIMEOUT_MS (shared with libs/fleetIdSession). */
+export async function openAuthBrowser(url: string, redirectUrl: string): Promise<WebBrowser.WebBrowserAuthSessionResult | "timeout"> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<"timeout">((resolve) => {
     timer = setTimeout(() => resolve("timeout"), SSO_REDIRECT_TIMEOUT_MS);
@@ -73,7 +74,7 @@ export async function signInWithProvider(provider: SSOProvider): Promise<SSOOutc
   const { url, state } = await SSOClientService.getAuthUrl(provider, redirectUrl);
   useSSOStore.getState().setPendingState(state);
 
-  const result = await openBrowser(url, redirectUrl);
+  const result = await openAuthBrowser(url, redirectUrl);
   if (result === "timeout") {
     useSSOStore.getState().setPendingState(null);
     logger.error("SSO browser never redirected back to the app (web redirect) - see docs/phases/06-auth-sso/README.md");

@@ -49,5 +49,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     eas: {
       projectId: process.env.EAS_PROJECT_ID,
     },
+    auth: {
+      // Optional "Continue with Fleet ID" sign-in (README: "Fleet ID sign-in (optional)"). Off unless the build sets
+      // AUTH_FLEET_ID_ENABLED=true; even then the button shows only when the server's status says device sign-in is available.
+      fleetId: {
+        enabled: process.env.AUTH_FLEET_ID_ENABLED === "true",
+      },
+    },
   },
 });
