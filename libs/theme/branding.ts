@@ -4,6 +4,7 @@ import { BASE_THEME } from "@/libs/theme/brand";
 import { deriveBrandTokens, normalizeHex } from "@/libs/theme/brandColor";
 import { TenantClientService } from "@/modules/tenant/tenant.service.client";
 import { useAppliedBrand, useBrandingStore } from "@/stores/brandingStore";
+import { readSetting } from "@/utils/settingKeys";
 
 // ============================================================================
 // Applying a tenant's brand color to the theme.
@@ -35,7 +36,8 @@ export function applyCachedBranding(tenantId: string): void {
 export async function syncBranding(tenantId: string): Promise<void> {
   try {
     const res = await TenantClientService.getPublicBranding(tenantId);
-    const raw = normalizeHex(res.settings.brandPrimaryColor);
+    // next-boilerplate 2.5.0+ names it tenant_branding.brandPrimaryColor; an older server only brandPrimaryColor.
+    const raw = normalizeHex(readSetting(res.settings, "tenant_branding.brandPrimaryColor", "brandPrimaryColor"));
     const usable = raw && deriveBrandTokens(raw) ? raw : null; // a color we cannot make accessible is treated as unset
     const { byTenant, setBrand } = useBrandingStore.getState();
     const appliedTenantId = useAppliedBrand.getState().appliedTenantId;

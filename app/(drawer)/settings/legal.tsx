@@ -17,6 +17,7 @@ import { TenantClientService } from '@/modules/tenant/tenant.service.client';
 import { useAuthStore } from '@/stores/authStore';
 import { useTenantStore } from '@/stores/tenantStore';
 import { safeWebUrl } from '@/utils/notification';
+import { readSetting } from '@/utils/settingKeys';
 
 type Choices = Record<string, boolean>;
 
@@ -50,8 +51,9 @@ export default function LegalScreen() {
     if (brand.status === 'fulfilled') {
       const s = brand.value.settings;
       setPolicies({
-        privacy: safeWebUrl(s.privacyPolicyUrl, env.EXPO_PUBLIC_FRONTEND_URL),
-        terms: safeWebUrl(s.termsOfServiceUrl, env.EXPO_PUBLIC_FRONTEND_URL),
+        // New key names on next-boilerplate 2.5.0+, the old ones on an older server (utils/settingKeys).
+        privacy: safeWebUrl(readSetting(s, 'tenant_branding.privacyPolicyUrl', 'privacyPolicyUrl'), env.EXPO_PUBLIC_FRONTEND_URL),
+        terms: safeWebUrl(readSetting(s, 'tenant_branding.termsOfServiceUrl', 'termsOfServiceUrl'), env.EXPO_PUBLIC_FRONTEND_URL),
       });
     }
     if (cfg.status === 'fulfilled') {

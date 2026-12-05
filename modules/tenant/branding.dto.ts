@@ -8,7 +8,11 @@ import { z } from "zod";
 // customJs are web-only and are never read.
 // ============================================================================
 
-/** GET /settings/public → `{ success, settings: { brandName?, brandPrimaryColor?, … }, tenant: { name } | null }`. */
+/**
+ * GET /settings/public → `{ success, settings: { "tenant_branding.brandPrimaryColor"?, … }, tenant: { name } | null }`.
+ * next-boilerplate 2.5.0+ answers the dotted names plus the old ones (`brandPrimaryColor`) as aliases (D81-6); an older
+ * server answers only the old names. Read through utils/settingKeys `readSetting` (new name first).
+ */
 export const PublicBrandingResponseSchema = z.object({
   success: z.boolean().optional(),
   settings: z.record(z.string()).default({}),

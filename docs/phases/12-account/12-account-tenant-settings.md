@@ -94,3 +94,22 @@ On `main`. Typecheck 0 errors, jest 164/164 (21 new across 12.2/12.3), web expor
 - 12.2 (settings screen) is described above in the progress note.
 
 **Not verified:** nothing ran against a live server or a device; the live palette change was only seen in the web build (CSS variables). On native, NativeWind's behaviour when the root's vars change at runtime is unconfirmed — the startup/tenant-switch paths apply the palette before or at a re-render of the root, but a native run is needed to confirm no component keeps the old hex.
+
+---
+
+## Setting key names (next-boilerplate phase 81, slice 81.7) — 2026-12-05
+
+next-boilerplate 2.5.0 renames every setting key to `<moduleId>.<camelCaseLeaf>`. A 2.5.0+ server also answers the old names as aliases on `GET /settings/public` and `GET/POST /settings` (decision D81-6) until the app's minimum supported version contains this change; an older server knows only the old names.
+
+| Field (app) | Old key | New key | Where |
+|---|---|---|---|
+| default member role | `defaultMemberRole` | `tenant_member.defaultMemberRole` | `GET/POST /settings` |
+| dual control | `tenantMemberDualControl` | `tenant_member.dualControl` | `GET/POST /settings` |
+| default language | `defaultLanguage` | `tenant_setting.defaultLanguage` | `GET/POST /settings` |
+| brand colour | `brandPrimaryColor` | `tenant_branding.brandPrimaryColor` | `GET /settings/public` |
+| privacy policy link | `privacyPolicyUrl` | `tenant_branding.privacyPolicyUrl` | `GET /settings/public` (legal screen) |
+| terms link | `termsOfServiceUrl` | `tenant_branding.termsOfServiceUrl` | `GET /settings/public` (legal screen) |
+
+- **Reads**: the new name first, the old name as the fallback (`utils/settingKeys.ts` `readSetting`).
+- **Writes**: the new names (`toApiSettings`). When the settings answer did not prove a 2.5.0+ server (no dotted `tenant_*.` key) and the POST is refused with a 400 (an older server refuses undeclared keys, so nothing was written), `saveSettingsDiff` sends the same diff once more under the old names.
+- The draft keeps the app's own field names; only the API mapping changed. Feature flag keys (`POST /feature-flags/evaluate`) and user preferences are not setting keys and did not change.

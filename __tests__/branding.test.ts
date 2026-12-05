@@ -21,7 +21,7 @@ beforeEach(() => {
 
 describe("syncBranding", () => {
   it("applies a tenant's brand color the first time it is seen, over the base palette", async () => {
-    const seen = mockRoute("get", "/settings/public", { success: true, settings: { brandPrimaryColor: "#7C3AED" }, tenant: { name: "Acme" } });
+    const seen = mockRoute("get", "/settings/public", { success: true, settings: { "tenant_branding.brandPrimaryColor": "#7C3AED", brandPrimaryColor: "#7C3AED" }, tenant: { name: "Acme" } });
     await syncBranding(TENANT_ID);
     expect(seen[0].headers.authorization).toBeUndefined(); // a guest route: works before sign-in
     expect(lastPrimary()).toBe("#7c3aed");
@@ -33,23 +33,32 @@ describe("syncBranding", () => {
   it("caches a changed color for the tenant already on screen without repainting it", async () => {
     useBrandingStore.setState({ byTenant: { [TENANT_ID]: "#7c3aed" } });
     useAppliedBrand.setState({ appliedTenantId: TENANT_ID });
-    mockRoute("get", "/settings/public", { settings: { brandPrimaryColor: "#0d9488" } });
+    mockRoute("get", "/settings/public", { settings: { "tenant_branding.brandPrimaryColor": "#0d9488" } });
     await syncBranding(TENANT_ID);
     expect(configure).not.toHaveBeenCalled();
     expect(useBrandingStore.getState().byTenant[TENANT_ID]).toBe("#0d9488"); // used at the next launch
   });
 
   it("stores null and keeps the base palette for a color that cannot be made accessible", async () => {
-    mockRoute("get", "/settings/public", { settings: { brandPrimaryColor: "#ffff00" } }); // yellow: unreadable on white
+    mockRoute("get", "/settings/public", { settings: { "tenant_branding.brandPrimaryColor": "#ffff00" } }); // yellow: unreadable on white
     await syncBranding(TENANT_ID);
     expect(useBrandingStore.getState().byTenant[TENANT_ID]).toBeNull();
     expect(lastPrimary()).toBe("#2563eb");
   });
 
   it("treats a missing or junk color as none", async () => {
-    mockRoute("get", "/settings/public", { settings: { brandPrimaryColor: "javascript:alert(1)" } });
+    mockRoute("get", "/settings/public", { settings: { "tenant_branding.brandPrimaryColor": "javascript:alert(1)" } });
     await syncBranding(TENANT_ID);
     expect(useBrandingStore.getState().byTenant[TENANT_ID]).toBeNull();
+  });
+
+  it("reads the new key name first and falls back to the old one from a server older than 2.5.0", async () => {
+    mockRoute("get", "/settings/public", { settings: { "tenant_branding.brandPrimaryColor": "#7c3aed", brandPrimaryColor: "#0d9488" } });
+    await syncBranding(TENANT_ID);
+    expect(useBrandingStore.getState().byTenant[TENANT_ID]).toBe("#7c3aed");
+    mockRoute("get", "/settings/public", { settings: { brandPrimaryColor: "#0d9488" } }); // pre-2.5.0: old names only
+    await syncBranding(OTHER_TENANT_ID);
+    expect(useBrandingStore.getState().byTenant[OTHER_TENANT_ID]).toBe("#0d9488");
   });
 
   it("keeps the current palette when the request fails", async () => {

@@ -170,11 +170,11 @@ describe("invitations", () => {
 
 describe("settings", () => {
   it("get and update return the string map", async () => {
-    mockRoute("get", "/settings", { success: true, settings: { allowSelfRegistration: "true" } });
-    const post = mockRoute("post", "/settings", { success: true, settings: { defaultMemberRole: "USER" } });
-    expect(await TenantClientService.getTenantSettings(TENANT_ID)).toEqual({ allowSelfRegistration: "true" });
-    expect(await TenantClientService.updateTenantSettings(TENANT_ID, { defaultMemberRole: "USER" })).toEqual({ defaultMemberRole: "USER" });
-    expect(post[0].body).toEqual({ settings: { defaultMemberRole: "USER" } });
+    mockRoute("get", "/settings", { success: true, settings: { "auth.allowSelfRegistration": "true" } });
+    const post = mockRoute("post", "/settings", { success: true, settings: { "tenant_member.defaultMemberRole": "USER" } });
+    expect(await TenantClientService.getTenantSettings(TENANT_ID)).toEqual({ "auth.allowSelfRegistration": "true" });
+    expect(await TenantClientService.updateTenantSettings(TENANT_ID, { "tenant_member.defaultMemberRole": "USER" })).toEqual({ "tenant_member.defaultMemberRole": "USER" });
+    expect(post[0].body).toEqual({ settings: { "tenant_member.defaultMemberRole": "USER" } });
   });
 });
 
@@ -182,12 +182,12 @@ describe("saveTenantSettings", () => {
   it("separates applied keys from the ones queued for approval", async () => {
     mockRoute("post", "/settings", {
       success: true,
-      settings: { defaultLanguage: "tr" },
-      pending: [{ key: "tenantMemberDualControl", approvalItemId: "ap-1" }],
+      settings: { "tenant_setting.defaultLanguage": "tr" },
+      pending: [{ key: "tenant_member.dualControl", approvalItemId: "ap-1" }],
     });
-    const res = await TenantClientService.saveTenantSettings(TENANT_ID, { defaultLanguage: "tr", tenantMemberDualControl: "true" });
-    expect(res.settings).toEqual({ defaultLanguage: "tr" });
-    expect(res.pending).toEqual([{ key: "tenantMemberDualControl", approvalItemId: "ap-1" }]);
+    const res = await TenantClientService.saveTenantSettings(TENANT_ID, { "tenant_setting.defaultLanguage": "tr", "tenant_member.dualControl": "true" });
+    expect(res.settings).toEqual({ "tenant_setting.defaultLanguage": "tr" });
+    expect(res.pending).toEqual([{ key: "tenant_member.dualControl", approvalItemId: "ap-1" }]);
   });
 
   it("treats a missing pending list as none", async () => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
@@ -15,8 +15,10 @@ import {
   changedSettings,
   DEFAULT_MEMBER_ROLES,
   pickSettings,
+  saveSettingsDiff,
+  settingsFromAnswer,
+  speaksDottedKeys,
   TENANT_SETTING_DEFAULTS,
-  TENANT_SETTING_KEYS,
   type TenantSettingsDraft,
 } from '@/utils/tenantSettings';
 
@@ -33,11 +35,15 @@ export default function TenantSettingsScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Whether the server answered dotted setting keys (next-boilerplate 2.5.0+): then a save never falls back to the old names.
+  const dotted = useRef(false);
 
   const load = useCallback(async () => {
     if (!tenantId || !canEdit) return;
     try {
-      const next = pickSettings(await TenantClientService.getTenantSettings(tenantId));
+      const all = await TenantClientService.getTenantSettings(tenantId);
+      dotted.current = speaksDottedKeys(all);
+      const next = pickSettings(all);
       setSaved(next);
       setDraft(next);
     } catch (err: unknown) {
@@ -64,9 +70,9 @@ export default function TenantSettingsScreen() {
     if (!tenantId || !dirty) return;
     setSaving(true);
     try {
-      const res = await TenantClientService.saveTenantSettings(tenantId, diff);
-      const next = { ...saved };
-      for (const key of TENANT_SETTING_KEYS) if (key in res.settings) next[key] = res.settings[key];
+      const res = await saveSettingsDiff((settings) => TenantClientService.saveTenantSettings(tenantId, settings), diff, dotted.current);
+      if (speaksDottedKeys(res.settings)) dotted.current = true;
+      const next = { ...saved, ...settingsFromAnswer(res.settings) };
       // Keys parked for approval were not written: show the value that is actually in force.
       setSaved(next);
       setDraft(next);
