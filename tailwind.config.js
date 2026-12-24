@@ -15,5 +15,7 @@ module.exports = {
       colors,
     },
   },
-  plugins: [],
+  // kui-native's right-to-left support: text-start / text-end align to the reading direction on iOS and Android
+  // (NativeWind drops Tailwind's logical text-align there).
+  plugins: [require("kui-native/libs/utils/tailwind-rtl")],
 };
