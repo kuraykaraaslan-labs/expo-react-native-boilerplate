@@ -5,7 +5,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: process.env.EXPO_PUBLIC_APP_NAME ?? "App",
   slug: "expo-react-native-boilerplate",
   version: process.env.EXPO_PUBLIC_APP_VERSION ?? "1.0.0",
-  orientation: "portrait",
+  // Follow the device: landscape on TVs and tablets, either way on phones.
+  orientation: "default",
   icon: "./assets/images/icon.png",
   scheme: "expoboilerplate",
   userInterfaceStyle: "automatic",
