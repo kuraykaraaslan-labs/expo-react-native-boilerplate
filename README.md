@@ -1,6 +1,6 @@
 # expo-react-native-boilerplate
 
-A multi-tenant mobile client for iOS, Android and web, built on Expo SDK 57 and React Native 0.86. It is the mobile counterpart of [next-boilerplate](https://github.com/kuraykaraaslan/next-boilerplate): it signs in against that server's device-bearer auth, works inside one organization (tenant) at a time, and uses the same design language through [kui-native](https://github.com/kuraykaraaslan/kui-native).
+A multi-tenant mobile client for iOS, Android and web, built on Expo SDK 57 and React Native 0.86. It is the mobile counterpart of [next-boilerplate](https://github.com/kuraykaraaslan-labs/next-boilerplate): it signs in against that server's device-bearer auth, works inside one organization (tenant) at a time, and uses the same design language through [kui-native](https://github.com/kuraykaraaslan-labs/kui-native).
 
 > **AI agents:** start with [AGENTS.md](AGENTS.md). The machine-readable catalog lives in [public/registry/](public/registry/) and an MCP server is configured in [.mcp.json](.mcp.json).
 
@@ -86,13 +86,13 @@ Captured from the web build against a mock API. Most shots use the Turkish local
 ### Prerequisites
 
 - Node.js LTS and npm
-- A running [next-boilerplate](https://github.com/kuraykaraaslan/next-boilerplate) server, and the UUID of a tenant on it
+- A running [next-boilerplate](https://github.com/kuraykaraaslan-labs/next-boilerplate) server, and the UUID of a tenant on it
 - For devices: Expo Go, or an Android emulator / iOS simulator
 
 ### Install and run
 
 ```sh
-git clone https://github.com/kuraykaraaslan/expo-react-native-boilerplate.git
+git clone https://github.com/kuraykaraaslan-labs/expo-react-native-boilerplate.git
 cd expo-react-native-boilerplate
 npm install
 cp .env.example .env    # then fill in the values below
@@ -185,10 +185,10 @@ The full rulebook (path alias, storage, logging, icon and styling rules) is in [
 
 ## UI kit: kui-native
 
-UI primitives come from [kui-native](https://github.com/kuraykaraaslan/kui-native), installed from GitHub and pinned to a tag:
+UI primitives come from [kui-native](https://github.com/kuraykaraaslan-labs/kui-native), installed from GitHub and pinned to a tag:
 
 ```json
-"kui-native": "git+https://github.com/kuraykaraaslan/kui-native.git#v0.3.1"
+"kui-native": "git+https://github.com/kuraykaraaslan-labs/kui-native.git#v0.4.1"
 ```
 
 - Import components from `@/components/ui` only. That file deep-imports each component, so kui-native's optional peers (maps, video) never get pulled in. To use another component, add a line there.

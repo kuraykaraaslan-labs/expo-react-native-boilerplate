@@ -35,7 +35,7 @@ Before grepping or guessing — fetch the catalog. Static snapshots live under `
 
 ## 1. What this project is
 
-A **production-grade Expo + React Native boilerplate** for cross-platform mobile (iOS, Android, Web) with multi-tenant SaaS conventions matching the sister project [next-boilerplate](https://github.com/kuraykaraaslan/next-boilerplate).
+A **production-grade Expo + React Native boilerplate** for cross-platform mobile (iOS, Android, Web) with multi-tenant SaaS conventions matching the sister project [next-boilerplate](https://github.com/kuraykaraaslan-labs/next-boilerplate).
 
 - **Framework**: Expo SDK 55 · React Native · TypeScript 5 (strict)
 - **Routing**: Expo Router v5 — file-based, with route groups `(auth)` / `(drawer)`
@@ -45,7 +45,7 @@ A **production-grade Expo + React Native boilerplate** for cross-platform mobile
 - **Data fetch**: `axiosInstance` from `libs/axios.ts` (auth header injected by interceptor from SecureStore)
 - **Validation**: Zod (DTOs in `modules/<module>/`)
 - **i18n**: i18next via `libs/i18n.ts` — texts per module in `modules/<module>/dictionary/<lang>.json` (bundled fallback), overridden by the server's `localization` dictionaries cached in MMKV (`libs/translations.ts`)
-- **UI kit**: [kui-native](https://github.com/kuraykaraaslan/kui-native) — git dependency pinned to a tag, re-exported from `@/components/ui`; semantic tokens (`bg-primary`, `text-text-primary`, `border-border`), same palette as next-boilerplate; brand overrides (if any) in `libs/theme/brand.ts`
+- **UI kit**: [kui-native](https://github.com/kuraykaraaslan-labs/kui-native) — git dependency pinned to a tag, re-exported from `@/components/ui`; semantic tokens (`bg-primary`, `text-text-primary`, `border-border`), same palette as next-boilerplate; brand overrides (if any) in `libs/theme/brand.ts`
 - **Icons**: FontAwesome 7 via `@fortawesome/react-native-fontawesome`
 - **Testing**: Jest + `jest-expo`
 
